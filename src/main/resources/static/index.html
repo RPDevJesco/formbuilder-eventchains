@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Builder - EventChains Demo</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Form Builder with EventChains</h1>
+            <p class="subtitle">Visual Builder with Two-Way JSON/UI Sync</p>
+        </header>
+
+        <div class="main-content">
+            <!-- Left Panel: Field Palette -->
+            <div class="panel palette-panel">
+                <h2>Field Palette</h2>
+                <div class="field-palette">
+                    <div class="palette-item" draggable="true" data-field-type="text">
+                        <span class="icon">📝</span>
+                        <span>Text Field</span>
+                    </div>
+                    <div class="palette-item" draggable="true" data-field-type="number">
+                        <span class="icon">🔢</span>
+                        <span>Number Field</span>
+                    </div>
+                    <div class="palette-item" draggable="true" data-field-type="select">
+                        <span class="icon">📋</span>
+                        <span>Select Field</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Center Panel: Form Canvas -->
+            <div class="panel canvas-panel">
+                <h2>Form Canvas</h2>
+                <div id="form-canvas" class="form-canvas">
+                    <div class="empty-state">
+                        <p>Drag fields here to build your form</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Panel: JSON Editor -->
+            <div class="panel json-panel">
+                <h2>JSON Schema</h2>
+                <div class="json-controls">
+                    <button id="update-from-json" class="btn btn-primary">Update from JSON</button>
+                    <button id="copy-json" class="btn btn-secondary">Copy</button>
+                </div>
+                <textarea id="json-editor" class="json-editor" spellcheck="false"></textarea>
+            </div>
+        </div>
+
+        <!-- Activity Log -->
+        <div class="activity-log">
+            <h3>Activity Log</h3>
+            <div id="activity-log-content" class="activity-log-content"></div>
+        </div>
+    </div>
+
+    <!-- Field Properties Modal -->
+    <div id="properties-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Field Properties</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Label:</label>
+                    <input type="text" id="field-label" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" id="field-required">
+                        Required
+                    </label>
+                </div>
+                <div class="form-group">
+                    <label>Placeholder:</label>
+                    <input type="text" id="field-placeholder" class="form-control">
+                </div>
+                <div class="form-group" id="options-group" style="display: none;">
+                    <label>Options (one per line):</label>
+                    <textarea id="field-options" class="form-control" rows="4"></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="save-properties" class="btn btn-primary">Save</button>
+                <button id="delete-field" class="btn btn-danger">Delete</button>
+                <button class="modal-close btn btn-secondary">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
